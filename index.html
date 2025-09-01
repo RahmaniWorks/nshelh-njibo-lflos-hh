@@ -1,0 +1,441 @@
+Here is a professional Fiverr affiliate website template that meets your requirements: modern, mobile-friendly, SEO-optimized, fast, with affiliate links, categories, blog section, email opt-in integrated with Mailchimp, affiliate disclaimer, and UTM tracking. The design uses white, blue, and green colors with rounded buttons and clear navigation.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fiverr Affiliate Hub - Find Top Freelancers</title>
+  <meta name="description" content="Discover top Fiverr freelancers in design, marketing, writing, tech, and more. Get exclusive offers and tips to grow your business." />
+  <meta name="keywords" content="Fiverr affiliate, freelance services, logo design, marketing, writing, tech, video editing" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --dark-blue: #1e40af;
+      --gray-light: #f3f4f6;
+      --gray-dark: #374151;
+      --border-radius: 12px;
+      --font-family: 'Inter', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background: var(--gray-light);
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    a:hover, a:focus {
+      text-decoration: underline;
+    }
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--green);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--border-radius);
+      transition: background-color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: var(--blue);
+      color: var(--white);
+      outline: none;
+    }
+    .btn-primary {
+      background-color: var(--green);
+      color: var(--white);
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #16a34a;
+      outline: none;
+    }
+    main {
+      padding: 2rem 1.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hero-text {
+      flex: 1 1 400px;
+    }
+    .hero-text h1 {
+      font-size: 2.75rem;
+      margin-bottom: 1rem;
+      color: var(--dark-blue);
+    }
+    .hero-text p {
+      font-size: 1.125rem;
+      margin-bottom: 1.5rem;
+      color: var(--gray-dark);
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-cta a {
+      min-width: 180px;
+      text-align: center;
+    }
+    .hero-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    /* Categories Section */
+    section.categories {
+      margin-bottom: 3rem;
+    }
+    section.categories h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--dark-blue);
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1.5rem;
+    }
+    .category-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .category-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: var(--green);
+    }
+    .category-card p {
+      flex-grow: 1;
+      margin-bottom: 1rem;
+      color: var(--gray-dark);
+    }
+    .category-card a {
+      align-self: flex-start;
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+    .category-card a:hover,
+    .category-card a:focus {
+      background-color: var(--dark-blue);
+      outline: none;
+    }
+    /* Blog Section */
+    section.blog {
+      margin-bottom: 3rem;
+    }
+    section.blog h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--dark-blue);
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.5rem;
+    }
+    .blog-post {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .blog-post h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      color: var(--green);
+    }
+    .blog-post p {
+      flex-grow: 1;
+      margin-bottom: 1rem;
+      color: var(--gray-dark);
+    }
+    .blog-post a {
+      align-self: flex-start;
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+    .blog-post a:hover,
+    .blog-post a:focus {
+      background-color: var(--dark-blue);
+      outline: none;
+    }
+    /* Email Opt-in */
+    section.newsletter {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    section.newsletter h2 {
+      margin-bottom: 1rem;
+      color: var(--dark-blue);
+    }
+    section.newsletter p {
+      margin-bottom: 1.5rem;
+      color: var(--gray-dark);
+    }
+    form#email-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    form#email-form input[type="email"] {
+      flex: 1 1 250px;
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+    }
+    form#email-form button {
+      background-color: var(--green);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    form#email-form button:hover,
+    form#email-form button:focus {
+      background-color: #16a34a;
+      outline: none;
+    }
+    /* Footer */
+    footer {
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 1.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+    footer a {
+      color: var(--green);
+      text-decoration: underline;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+      }
+      nav ul {
+        gap: 0.75rem;
+      }
+    }
+  </style>
+  <!-- Google Analytics (replace UA-XXXXX-Y with your tracking ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXX-Y"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-XXXXX-Y', {
+      'linker': {
+        'domains': ['yourdomain.com']
+      }
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Primary Navigation">
+        <div class="logo">FiverrAffiliate<span aria-hidden="true">.</span></div>
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+          <li><a href="#hero-cta" class="btn-primary">Get Started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container" aria-label="Hero Section">
+      <div class="hero-text">
+        <h1>Find Top Fiverr Freelancers <span style="color: var(--green)">Today</span></h1>
+        <p>Design, marketing, writing, tech, video, and more — start fast and pay securely with Fiverr.</p>
+        <div class="hero-cta" id="hero-cta">
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&utm_source=affiliate&utm_medium=website&utm_campaign=hero_primary" target="_blank" rel="nofollow noopener noreferrer" class="btn-primary" aria-label="Browse Top Freelancers on Fiverr">Browse Top Freelancers</a>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fiverraffiliates&utm_source=affiliate&utm_medium=website&utm_campaign=hero_secondary" target="_blank" rel="nofollow noopener noreferrer" class="btn-primary" style="background-color: var(--blue);">Special Offers</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <img src="https://cdn-icons-png.flaticon.com/512/888/888879.png" alt="Freelancer working on laptop" width="320" height="240" />
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories container" id="categories" aria-label="Fiverr Categories">
+      <h2>Popular Fiverr Categories</h2>
+      <div class="categories-grid">
+        <article class="category-card" aria-labelledby="cat-logo-design">
+          <h3 id="cat-logo-design">Logo Design</h3>
+          <p>Memorable logos crafted by top designers to make your brand stand out.</p>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&category=logo-design&utm_source=affiliate&utm_medium=website&utm_campaign=cat_logo" target="_blank" rel="nofollow noopener noreferrer" aria-label="Explore Logo Design freelancers on Fiverr">Explore Logo Design</a>
+        </article>
+        <article class="category-card" aria-labelledby="cat-marketing">
+          <h3 id="cat-marketing">Marketing</h3>
+          <p>Boost your business with expert marketing strategies and campaigns.</p>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&category=marketing&utm_source=affiliate&utm_medium=website&utm_campaign=cat_marketing" target="_blank" rel="nofollow noopener noreferrer" aria-label="Explore Marketing freelancers on Fiverr">Explore Marketing</a>
+        </article>
+        <article class="category-card" aria-labelledby="cat-writing">
+          <h3 id="cat-writing">Writing & Translation</h3>
+          <p>SEO blogs, web copy, and professional writing services to grow your audience.</p>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&category=writing&utm_source=affiliate&utm_medium=website&utm_campaign=cat_writing" target="_blank" rel="nofollow noopener noreferrer" aria-label="Explore Writing freelancers on Fiverr">Explore Writing</a>
+        </article>
+        <article class="category-card" aria-labelledby="cat-tech">
+          <h3 id="cat-tech">Tech & Programming</h3>
+          <p>Custom websites, apps, and tech solutions by skilled developers.</p>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&category=tech&utm_source=affiliate&utm_medium=website&utm_campaign=cat_tech" target="_blank" rel="nofollow noopener noreferrer" aria-label="Explore Tech freelancers on Fiverr">Explore Tech</a>
+        </article>
+        <article class="category-card" aria-labelledby="cat-video">
+          <h3 id="cat-video">Video & Animation</h3>
+          <p>Engaging videos, animations, and promos to captivate your audience.</p>
+          <a href="https://go.fiverr.com/visit/?bta=1142275&brand=fp&category=video&utm_source=affiliate&utm_medium=website&utm_campaign=cat_video" target="_blank" rel="nofollow noopener noreferrer" aria-label="Explore Video freelancers on Fiverr">Explore Video</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog container" id="blog" aria-label="Blog Section">
+      <h2>Freelancing & Business Tips</h2>
+      <div class="blog-grid" id="blog-posts">
+        <!-- Blog posts will be dynamically inserted here -->
+      </div>
+    </section>
+
+    <!-- Email Opt-in Section -->
+    <section class="newsletter" id="newsletter" aria-label="Newsletter Signup">
+      <h2>Subscribe for Fiverr Gig Recommendations</h2>
+      <p>Get exclusive Fiverr gig recommendations and business tips delivered to your inbox.</p>
+      <form id="email-form" action="https://YOUR_MAILCHIMP_OR_BREVO_FORM_ACTION_URL" method="POST" target="_blank" novalidate>
+        <input type="email" name="EMAIL" id="email" placeholder="Enter your email" required aria-label="Email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Disclosure: Some links on this site are affiliate links. We may earn a commission at no extra cost to you.</p>
+  </footer>
+
+  <script>
+    // Affiliate links base
+    const AFFILIATE_BASE_1 = "https://go.fiverr.com/visit/?bta=1142275&brand=fp";
+    const AFFILIATE_BASE_2 = "https://go.fiverr.com/visit/?bta=1142275&brand=fiverraffiliates";
+
+    // Blog posts data (example AI-generated articles)
+    const blogPosts = [
+      {
+        title: "How to Write a Winning Fiverr Brief",
+        excerpt: "Clear goals, examples, and timelines can save you 30% of your project time.",
+        url: AFFILIATE_BASE_1 + "&utm_source=blog&utm_medium=website&utm_campaign=blog1"
+      },
+      {
+        title: "Top Logo Design Tips Before Hiring a Designer",
+        excerpt: "Learn what questions to ask to get the perfect logo for your brand.",
+        url: AFFILIATE_BASE_1 + "&utm_source=blog&utm_medium=website&utm_campaign=blog2"
+      },
+      {
+        title: "Speed Up Your Video Edits with Templates",
+        excerpt: "Use templates to cut delivery time and get professional results faster.",
+        url: AFFILIATE_BASE_1 + "&utm_source=blog&utm_medium=website&utm_campaign=blog3"
+      }
+    ];
+
+    // Render blog posts dynamically
+    const blogContainer = document.getElementById('blog-posts');
+    blogPosts.forEach(post => {
+      const article = document.createElement('article');
+     
